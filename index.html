@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Grupo RODEMA - Grupo Empresarial y de Inversiones</title>
+  <meta name="description" content="Grupo RODEMA - Soluciones de imagen institucional, elaboración de proyectos, asesoría y soporte técnico para entidades públicas y privadas en Perú." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --azul-oscuro: #003366;
+      --celeste: #0099CC;
+      --blanco: #ffffff;
+      --gris-claro: #f4f7fb;
+      --max-width: 1200px;
+      --radius: 12px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #222;
+      background: var(--gris-claro);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+
+    /* Container */
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{
+      background: var(--blanco);
+      position: sticky;
+      top:0;
+      z-index:1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:var(--max-width);margin:0 auto}
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand img{width:140px;max-height:56px;object-fit:contain}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{font-weight:600;color:var(--azul-oscuro);padding:8px 10px;border-radius:8px}
+    nav a:hover{background:rgba(0,153,204,0.08)}
+    .cta-btn{
+      background:var(--celeste);
+      color:var(--blanco);
+      padding:10px 16px;border-radius:10px;font-weight:700;
+      box-shadow:0 6px 18px rgba(0,153,204,0.16);
+    }
+
+    /* Mobile nav toggle */
+    .mobile-toggle{display:none;background:none;border:0;font-size:22px;color:var(--azul-oscuro)}
+
+    /* Hero */
+    .hero{
+      background: linear-gradient(90deg, rgba(0,153,204,0.06), rgba(0,51,102,0.02));
+      padding:56px 0;
+    }
+    .hero-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;max-width:var(--max-width);margin:0 auto;padding:0 20px}
+    .hero h1{font-family: "Montserrat", sans-serif;font-size:34px;color:var(--azul-oscuro);margin:0 0 12px}
+    .hero p{margin:0 0 18px;color:#444;font-size:17px}
+    .hero .hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-outline{padding:10px 14px;border-radius:10px;border:2px solid var(--azul-oscuro);background:transparent;font-weight:600}
+    .hero-card{background:var(--blanco);border-radius:14px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+    .hero-card h3{margin:0 0 8px;color:var(--azul-oscuro)}
+    .hero-card p{margin:0;color:#555;font-size:15px}
+
+    /* Sections */
+    section{padding:54px 0}
+    .section-title{max-width:var(--max-width);margin:0 auto 28px;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+    .section-title h2{margin:0;font-family:Montserrat;font-size:22px;color:var(--azul-oscuro)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--blanco);padding:20px;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,0.04)}
+    .card h4{margin:0 0 8px;color:var(--azul-oscuro)}
+    .card p{margin:0;color:#555;font-size:14px}
+
+    /* Projects grid */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .project{border-radius:10px;overflow:hidden;background:linear-gradient(180deg, #fff, #fafcff);padding-bottom:10px}
+    .project img{width:100%;height:160px;object-fit:cover}
+    .project h5{margin:12px 14px 6px;font-size:16px}
+    .project p{margin:0 14px 12px;color:#666;font-size:14px}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .testimonial{background:linear-gradient(180deg,var(--blanco),#f7fbff);padding:16px;border-radius:12px;border-left:6px solid var(--celeste)}
+
+    /* CTA Banner */
+    .cta-banner{background:linear-gradient(90deg,var(--azul-oscuro),var(--celeste));color:var(--blanco);padding:28px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+    .cta-banner h3{margin:0;font-size:20px}
+    .cta-banner .btn{background:var(--blanco);color:var(--azul-oscuro);padding:10px 14px;border-radius:10px;font-weight:700}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:20px}
+    form{background:var(--blanco);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+    .form-row{display:flex;gap:12px}
+    .form-row .field{flex:1}
+    input[type="text"],input[type="email"],textarea,select{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #d9e6f2;font-size:14px
+    }
+    textarea{min-height:120px;resize:vertical}
+    .contact-info{background:var(--blanco);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.04)}
+    .contact-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+    .contact-item svg{flex:0 0 26px}
+
+    /* Footer */
+    footer{padding:28px 0;background:#02131f;color:#dfeff9}
+    .footer-inner{max-width:var(--max-width);margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+    .footer-links a{display:inline-block;margin-right:14px;color:#cfe9ff}
+
+    /* Utilities */
+    .muted{color:#666}
+    .logo-small{width:110px}
+    .shadow-soft{box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+    .center{text-align:center}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .hero-grid,.contact-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:1fr}
+      .hero img{display:none}
+    }
+    @media (max-width:700px){
+      nav{display:none}
+      .mobile-toggle{display:block}
+      .cards{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:1fr}
+    }
+
+    /* Simple animation */
+    .fade-up{opacity:0;transform:translateY(10px);transition:all .6s ease}
+    .fade-up.visible{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Reemplaza la ruta 'assets/logo.png' por tu logo real (o usa la ruta que subas a Lovable) -->
+        <img src="assets/logo.png" alt="Logo Grupo RODEMA" id="logo">
+        <div style="display:flex;flex-direction:column;line-height:1">
+          <strong style="color:var(--azul-oscuro)">GRUPO EMPRESARIAL</strong>
+          <small class="muted">Y DE INVERSIONES RODEMA</small>
+        </div>
+      </div>
+
+      <nav aria-label="Menú principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#contacto">Contacto</a>
+        <a class="cta-btn" href="#contacto">Solicitar Asesoría</a>
+      </nav>
+
+      <button class="mobile-toggle" aria-label="Abrir menú" onclick="toggleMobileNav()">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <h1 id="hero-title">Soluciones integrales para tu institución</h1>
+          <p>Impulsamos el crecimiento de entidades públicas y privadas en el Perú con imagen institucional, proyectos estratégicos, asesoría y soporte técnico profesional.</p>
+          <div class="hero-ctas">
+            <a class="cta-btn" href="#contacto">Contáctanos</a>
+            <a class="btn-outline" href="#nosotros">Conócenos</a>
+          </div>
+
+          <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+            <div class="hero-card" style="max-width:520px">
+              <h3>Atención nacional</h3>
+              <p>Asesoría y acompañamiento para entidades gubernamentales y empresas privadas. Experiencia, compromiso y resultados.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card center" aria-hidden="true">
+          <!-- Puedes cambiar esta imagen por una institucional de tu preferencia -->
+          <img src="assets/hero-image.jpg" alt="Equipo profesional trabajando" style="border-radius:10px;margin-bottom:12px;">
+          <h4 style="margin:0 0 8px">¿Necesitas una propuesta?</h4>
+          <p class="muted">Solicita una asesoría inicial gratuita y conversemos tu proyecto.</p>
+          <div style="margin-top:12px"><a class="btn-outline" href="#contacto">Solicitar asesoría</a></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" aria-labelledby="nosotros-title">
+      <div class="section-title">
+        <h2 id="nosotros-title">Quiénes somos</h2>
+        <div class="muted">Empresa peruana · Imagen institucional · Proyectos · Asesoría</div>
+      </div>
+      <div class="container">
+        <div style="display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:center">
+          <div class="fade-up visible">
+            <p><strong>Grupo Empresarial y de Inversiones RODEMA</strong> es una empresa peruana dedicada a brindar soluciones integrales en imagen institucional, elaboración de proyectos, asesoría especializada y soporte técnico. Trabajamos con entidades públicas y privadas para potenciar su comunicación institucional, fortalecer procesos y ejecutar proyectos con eficiencia y transparencia.</p>
+
+            <ul style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px;padding-left:14px">
+              <li><strong>Confianza:</strong> compromiso ético y responsabilidad en cada trabajo.</li>
+              <li><strong>Innovación:</strong> metodologías modernas y soluciones creativas.</li>
+              <li><strong>Profesionalismo:</strong> equipo multidisciplinario con experiencia.</li>
+              <li><strong>Resultados:</strong> enfoque práctico orientado al impacto.</li>
+            </ul>
+          </div>
+
+          <div class="fade-up visible">
+            <img src="assets/about-illustration.jpg" alt="Sobre Grupo Rodema" style="border-radius:10px;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" aria-labelledby="servicios-title">
+      <div class="section-title">
+        <h2 id="servicios-title">Nuestros servicios</h2>
+        <div class="muted">Soluciones a la medida para organizaciones públicas y privadas</div>
+      </div>
+
+      <div class="container">
+        <div class="cards">
+          <article class="card fade-up visible" aria-labelledby="s1">
+            <h4 id="s1">Imagen Institucional</h4>
+            <p>Desarrollo de identidad visual, manual de marca, piezas comunicacionales y campañas para fortalecer la presencia institucional.</p>
+          </article>
+
+          <article class="card fade-up visible" aria-labelledby="s2">
+            <h4 id="s2">Elaboración de Proyectos</h4>
+            <p>Planificación, formulación y gestión de proyectos para instituciones públicas y privadas, con enfoque técnico y normativo.</p>
+          </article>
+
+          <article class="card fade-up visible" aria-labelledby="s3">
+            <h4 id="s3">Asesoría Especializada</h4>
+            <p>Consultoría estratégica en gestión institucional, comunicación y planificación para mejorar procesos y resultados.</p>
+          </article>
+
+          <article class="card fade-up visible" aria-labelledby="s4">
+            <h4 id="s4">Soporte Técnico</h4>
+            <p>Soporte y acompañamiento técnico para implementación de proyectos, infraestructura y soluciones técnicas.</p>
+          </article>
+
+          <article class="card fade-up visible" aria-labelledby="s5">
+            <h4 id="s5">Capacitación y Talleres</h4>
+            <p>Programas de formación para equipos en temas de imagen institucional, gestión de proyectos y herramientas técnicas.</p>
+          </article>
+
+          <article class="card fade-up visible" aria-labelledby="s6">
+            <h4 id="s6">Gestión Documentaria</h4>
+            <p>Apoyo en la elaboración de documentos técnicos, informes y expedientes para procesos administrativos y concursables.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" aria-labelledby="proyectos-title">
+      <div class="section-title">
+        <h2 id="proyectos-title">Proyectos realizados</h2>
+        <div class="muted">Muestras representativas de nuestro trabajo</div>
+      </div>
+
+      <div class="container">
+        <div class="projects-grid">
+          <div class="project fade-up visible">
+            <img src="assets/project1.jpg" alt="Proyecto 1">
+            <h5>Mejora de imagen institucional - Municipalidad X</h5>
+            <p>Rediseño de identidad visual y piezas comunicacionales para fortalecer la transparencia institucional.</p>
+          </div>
+
+          <div class="project fade-up visible">
+            <img src="assets/project2.jpg" alt="Proyecto 2">
+            <h5>Formulación de proyecto social - Gobierno Regional</h5>
+            <p>Elaboración técnica del expediente y asistencia en la presentación para financiamiento.</p>
+          </div>
+
+          <div class="project fade-up visible">
+            <img src="assets/project3.jpg" alt="Proyecto 3">
+            <h5>Implementación de soporte técnico - Empresa privada</h5>
+            <p>Soporte operativo y técnico para la implementación de sistemas de gestión.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section id="clientes" aria-labelledby="clientes-title">
+      <div class="section-title">
+        <h2 id="clientes-title">Confían en nosotros</h2>
+        <div class="muted">Entidades públicas y privadas</div>
+      </div>
+
+      <div class="container center">
+        <!-- Inserta aquí los logos de tus clientes/alianzas -->
+        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:center">
+          <img src="assets/client1.png" alt="Cliente 1" style="width:120px;opacity:0.9">
+          <img src="assets/client2.png" alt="Cliente 2" style="width:120px;opacity:0.9">
+          <img src="assets/client3.png" alt="Cliente 3" style="width:120px;opacity:0.9">
+          <img src="assets/client4.png" alt="Cliente 4" style="width:120px;opacity:0.9">
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section aria-labelledby="testimonios-title">
+      <div class="section-title">
+        <h2 id="testimonios-title">Testimonios</h2>
+        <div class="muted">Palabras de nuestros clientes</div>
+      </div>
+
+      <div class="container">
+        <div class="testimonials">
+          <div class="testimonial fade-up visible">
+            <p><strong>"RODEMA nos acompañó en la formulación de un proyecto que fue aprobado. Su equipo fue profesional y práctico."</strong></p>
+            <p class="muted">— Ing. María Pérez, Municipalidad Provincial</p>
+          </div>
+
+          <div class="testimonial fade-up visible">
+            <p><strong>"Excelente asesoría en imagen institucional. Mejoramos la comunicación con nuestros usuarios."</strong></p>
+            <p class="muted">— Lic. Carlos Ruiz, Empresa XYZ</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="container" style="padding-top:0">
+      <div class="cta-banner fade-up visible">
+        <div>
+          <h3>¿Listos para llevar tu institución al siguiente nivel?</h3>
+          <p class="muted">Solicita una asesoría inicial y recibe una propuesta a medida.</p>
+        </div>
+        <div>
+          <a href="#contacto" class="btn">Solicita asesoría</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" aria-labelledby="contacto-title">
+      <div class="section-title">
+        <h2 id="contacto-title">Contáctanos</h2>
+        <div class="muted">Estamos listos para ayudarte</div>
+      </div>
+
+      <div class="container">
+        <div class="contact-grid">
+          <form id="contactForm" onsubmit="return submitForm(event)">
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <input type="text" name="nombre" placeholder="Nombre completo *" required>
+              <input type="text" name="empresa" placeholder="Empresa / Entidad">
+            </div>
+
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+              <input type="email" name="email" placeholder="Email *" required>
+              <input type="text" name="telefono" placeholder="Teléfono (ej: 913870251) *" required>
+            </div>
+
+            <div style="margin-top:12px">
+              <textarea name="mensaje" placeholder="Escribe tu mensaje *" required></textarea>
+            </div>
+
+            <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+              <button type="submit" class="cta-btn">Enviar mensaje</button>
+              <a href="https://wa.me/51913870251" target="_blank" rel="noopener" class="btn-outline">Chatear por WhatsApp</a>
+            </div>
+          </form>
+
+          <aside class="contact-info">
+            <h4 style="margin-top:0">Información de contacto</h4>
+
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M21 16.5a16 16 0 0 1-6.5.5c-3.5 0-6.5-1-9-3.5C2 11.5 1 8.5 1 5 1 3.4 2.4 2 4 2h1.5c.8 0 1.4.6 1.4 1.4V6c0 .6.4 1 1 1h2.7c.9 0 1.6.7 1.6 1.6v2.5c0 .6.4 1 1 1h1.9c.8 0 1.4.6 1.4 1.4V20c0 1.6-1.4 3-3 3H4c-1.6 0-3-1.4-3-3" stroke="#003366" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div>
+                <strong>Teléfono</strong><div class="muted">+51 913 870 251</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 8.5v7A2.5 2.5 0 0 0 5.5 18h13A2.5 2.5 0 0 0 21 15.5v-7A2.5 2.5 0 0 0 18.5 6h-13A2.5 2.5 0 0 0 3 8.5z" stroke="#003366" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div>
+                <strong>Correo</strong>
+                <div class="muted">contacto@rodema.com.pe (recomendado)</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 7c0-2 2-4 6-4s6 2 6 4c0 2 0 6 6 6" stroke="#003366" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div>
+                <strong>Ubicación</strong>
+                <div class="muted">Perú (servicio a nivel nacional)</div>
+              </div>
+            </div>
+
+            <div style="margin-top:8px">
+              <small class="muted">Horario de atención: Lun-Vie 9:00 - 18:00</small>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div style="display:flex;align-items:center;gap:14px">
+        <img src="assets/logo.png" alt="Logo RODEMA" class="logo-small">
+        <div>
+          <strong>GRUPO EMPRESARIAL Y DE INVERSIONES RODEMA</strong><br>
+          <small class="muted">Soluciones en imagen institucional, proyectos y asesoría técnica</small>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:16px;color:#bfe6ff">© 2025 Grupo Empresarial y de Inversiones RODEMA. Todos los derechos reservados.</div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile nav: simple toggle that clones links into a mobile overlay (minimal)
+    function toggleMobileNav(){
+      const nav = document.querySelector('nav');
+      if(nav.style.display === 'flex'){
+        nav.style.display = '';
+      } else {
+        nav.style.display = 'flex';
+        nav.style.position = 'absolute';
+        nav.style.top = '72px';
+        nav.style.right = '18px';
+        nav.style.background = 'white';
+        nav.style.padding = '12px';
+        nav.style.borderRadius = '10px';
+        nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.12)';
+        nav.style.flexDirection = 'column';
+        nav.style.width = '220px';
+        nav.style.zIndex = 1200;
+      }
+    }
+
+    // Simple form submission handler (no backend) - replace with tu endpoint o integración en Lovable.
+    function submitForm(e){
+      e.preventDefault();
+      const form = e.target;
+      // Collect basic data
+      const data = {
+        nombre: form.nombre.value.trim(),
+        empresa: form.empresa.value.trim(),
+        email: form.email.value.trim(),
+        telefono: form.telefono.value.trim(),
+        mensaje: form.mensaje.value.trim()
+      };
+
+      if(!data.nombre || !data.email || !data.telefono || !data.mensaje){
+        alert('Por favor complete los campos obligatorios.');
+        return false;
+      }
+
+      // Aquí normalmente enviarías los datos a tu servidor o servicio de correo.
+      // Mientras tanto, mostramos un mensaje de confirmación:
+      alert('¡Gracias! Su mensaje ha sido recibido. Nos comunicaremos pronto al ' + data.telefono);
+      form.reset();
+      return false;
+    }
+
+    // Simple fade-up reveal on scroll
+    const faders = document.querySelectorAll('.fade-up');
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight - 60;
+      faders.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if(rect.top < triggerBottom){
+          el.classList.add('visible');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>
